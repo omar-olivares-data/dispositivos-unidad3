@@ -15,6 +15,32 @@ app.get('/', (c) => {
     return c.json({ status: 'ok' })
 })
 
+app.post('/agrega_todo', (req, res) => {
+    const { todo } = req.body;
+
+    if (!todo) {
+        return res.status(400).json({ error: "El campo 'todo' es obligatorio" });
+    }
+
+    const sql = `INSERT INTO todos (todo) VALUES (?)`;
+
+    db.run(sql, [todo], function(err) {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+
+        res.status(201).json({
+            mensaje: "Todo guardado correctamente",
+            id: this.lastID,
+            todo: todo
+        });
+    });
+});
+
+
+
+
+
 app.post('/login', async (c) => {
     return c.json({ status: 'ok' })
 })
